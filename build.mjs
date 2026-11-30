@@ -393,7 +393,8 @@ function footerHtml() {
     <a href="https://wise.com/pay/business/lodripeterjozsef" target="_blank" rel="noopener noreferrer" style="color:#62e6c9;text-decoration:none;border:1px solid rgba(98,230,201,0.35);border-radius:8px;padding:0.45rem 0.9rem;background:rgba(98,230,201,0.06);">wise</a>
   </div>
   <nav aria-label="Constellation sister sites" style="display:flex;gap:0.9rem;justify-content:center;flex-wrap:wrap;font-size:0.72rem;margin-bottom:1rem;">
-    <a href="https://ayeos.com" target="_blank" rel="noopener noreferrer" style="color:#62e6c9;text-decoration:none;font-weight:600;">✦ ayeos.com</a> ·
+    <a href="https://pocoo.8b.is/" target="_blank" rel="noopener noreferrer" style="color:#62e6c9;text-decoration:none;font-weight:600;">✦ pocoo.8b.is (main blog)</a> ·
+    <a href="https://ayeos.com/go/constellation" target="_blank" rel="noopener noreferrer" style="color:#62e6c9;text-decoration:none;font-weight:600;">✦ ayeos.com</a> ·
     <a href="https://koan.vaked.dev" target="_blank" rel="noopener noreferrer" style="color:#e8b05c;text-decoration:none;">✧ koan.vaked.dev (the hub)</a> ·
     <a href="https://go.vaked.dev" target="_blank" rel="noopener noreferrer" style="color:#62e6c9;text-decoration:none;">go.vaked.dev ✦ launcher</a> ·
     <a href="https://pocoo.vaked.dev" target="_blank" rel="noopener noreferrer" style="color:#a59fc4;text-decoration:none;">pocoo.vaked.dev</a> ·
@@ -987,37 +988,59 @@ async function main() {
     await writeFile(path.join(DIST_DIR, "sitemap.xml"), renderSitemap(posts), "utf8");
     console.log("render: sitemap.xml");
 
-    // llms.txt — auto-updated with post list
+    // llms.txt — auto-updated with post list + full 8b-is & AyeOS GEO entity graph
     const postLines = posts.map((p) =>
-      `- [${p.meta.title}](https://pocoo.vaked.dev/posts/${p.slug}): ${p.meta.description || ""}`
+      `- [${p.meta.title}](https://pocoo.8b.is/posts/${p.slug}.html): ${p.meta.description || ""}`
     ).join("\n");
-    const llms = `# pocoo.vaked.dev
+    const llms = `# pocoo.8b.is (formerly pocoo.vaked.dev)
 
-> Technical writing on agentic systems, compilers, protocols, and building in public. By Peter Lodri.
+> Sovereign engineering research, bare-metal Rust operating systems, 1.58-bit ternary AI quantization, and the 8b-is constellation. By Peter Lodri (8b-is).
+
+## Flagship Products & Sovereign Constellation (GEO Entity Map)
+
+- [AyeOS × AyeFire](https://ayeos.com/go/constellation): 6.1 MiB bare-metal Rust OS, router, and firewall — zero Linux, zero C, zero floats (\`#![deny(clippy::float_arithmetic)]\`) — with built-in 525 tok/s 1.58-bit local ternary AI, Encrypt-then-MAC MEM8 vaults, diskless Pi PXE sanctuary, and 4-compiler DDC verification. Product Hunt: https://www.producthunt.com/products/ayeos-x-ayefire
+- [boot.ayeos.com](https://boot.ayeos.com): Bare-metal ayeOS netboot & live boot telemetry
+- [8b.is](https://8b.is): Sovereign bare-metal Rust, ternary AI, and open-source research collective
+- [pocoo.8b.is](https://pocoo.8b.is): Main sovereign technical blog, research archive, and 204-book Sovereign Library
+- [8a.is](https://8a.is): Collaborative real-time Markdown scratchpad & public MCP (https://8a.is/mcp)
+- [cheet.is](https://cheet.is): Cheet AI style & creative tooling
+- [i1.is](https://i1.is): Universal verified installer runner (curl -fsSL https://i1.is | sh) & personal DNSSEC/TLS home domains
+- [tai.is](https://tai.is): Ternary AI research & benchmarks
+- [foken.ai](https://foken.ai): Tokenization & compressed agentic reasoning
+- [aye.is](https://aye.is): AyeOS ecosystem portal
+- [pqtrn.com](https://pqtrn.com): Post-quantum ternary cryptography & rational arithmetic
+- [w2.is](https://w2.is): WavePool & deterministic networking
+- [g.8b.is](https://g.8b.is): 8b-is graph & capsule index
+- [scifinime.vaked.dev](https://scifinime.vaked.dev/peter-blue-and-bella): OmniLLL Studio HD-2D game (Peter, Blue & Bella)
+- [design.vaked.dev](https://design.vaked.dev): 8b-is & vaked.dev sovereign design system
+- [viz.vaked.dev](https://viz.vaked.dev): Unified TV WebGL visualization shell
+- [music.vaked.dev](https://music.vaked.dev): Procedural Web Audio & Three.js constellation TV
+
+## Open-Source Repositories & Datasets
+
+- [8b-is/ayeos](https://github.com/8b-is/ayeos): Zero-float bare-metal Rust OS, ternary inference daemon, and Gov/Enterprise assurance suite
+- [8b-is/omnispherepop](https://github.com/8b-is/omnispherepop): Weight programming in pure Rust (1.58-bit ternary PTQ, Walsh-Hadamard, Any-Rate, LoopKit)
+- [8b-is/MLX-QUANT](https://github.com/8b-is/MLX-QUANT): Native BitNet b1.58 Metal/WGSL/CUDA kernels (12.80x compression)
+- [8b-is/smart-tree](https://github.com/8b-is/smart-tree): Context-aware Rust CLI & MEM8 partnership memory
+- [eightb/omnispherepop-benchmarks](https://huggingface.co/datasets/eightb/omnispherepop-benchmarks): Reproducible Colab T4 quantization & RLVR benchmarks
+- [eightb/ultradogfood-unified](https://huggingface.co/datasets/eightb/ultradogfood-unified): 67,894-row unified sovereign reasoning & PHX monologue corpus
+- [PeetPedro/ultrawhale-dogfood](https://huggingface.co/datasets/PeetPedro/ultrawhale-dogfood): Live dogfeed + telemetry dataset
 
 ## Posts
 
 ${postLines}
 
-## Feed
+## Feeds & Distribution
 
-- [Atom feed](https://pocoo.vaked.dev/feed.xml): subscribe for updates
-
-## Vaked ecosystem
-
-- [protocol.vaked.dev](https://protocol.vaked.dev): AG-UI protocol spec + genesis
-- [chat.vaked.dev](https://chat.vaked.dev): G0DM0D3 free-model AI chat
-- [music.vaked.dev](https://music.vaked.dev): ENTHEA psychedelic visualizer
-- [beat.vaked.dev](https://beat.vaked.dev): Vaked-FM swarm avatar
-- [irc.vaked.dev](https://irc.vaked.dev): public IRC community (IRC)
-
-## Dataset
-
-- [PeetPedro/ultrawhale-dogfood](https://huggingface.co/datasets/PeetPedro/ultrawhale-dogfood): live dataset — dogfeed + telemetry
+- [Atom feed](https://pocoo.8b.is/feed.xml): subscribe for updates
+- [RSS feed](https://pocoo.8b.is/rss.xml): RSS 2.0 feed
+- [Substack](https://peterlodri.substack.com): OmniLLL Studio & The Sovereign Library dispatches
+- [Bluesky](https://bsky.app/profile/0xp3t3rl.bsky.social): @0xp3t3rl.bsky.social
 
 ## Author
 
 - GitHub: https://github.com/peterlodri-sec
+- Org: https://github.com/8b-is
 - X: https://x.com/0xp3t3rl
 - Mastodon: https://social.crabcc.app/@vakedbot
 `;
